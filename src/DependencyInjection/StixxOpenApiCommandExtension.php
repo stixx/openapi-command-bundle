@@ -125,13 +125,13 @@ final class StixxOpenApiCommandExtension extends Extension implements PrependExt
      * Reads the raw configs: prepend() runs before the tree can be processed, and processing it here would fail on
      * required keys that are still missing.
      *
-     * @param array<array<string, mixed>> $configs
+     * @param array<mixed> $configs
      */
     private function isProblemDetailsEnabled(array $configs): bool
     {
         $enabled = true;
         foreach ($configs as $config) {
-            $openapi = $config['openapi'] ?? null;
+            $openapi = is_array($config) ? $config['openapi'] ?? null : null;
             if (is_array($openapi) && array_key_exists('problem_details', $openapi)) {
                 $enabled = $openapi['problem_details'] === null || (bool) $openapi['problem_details'];
             }

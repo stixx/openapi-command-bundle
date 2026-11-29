@@ -120,7 +120,8 @@ final readonly class CommandValueResolver implements ValueResolverInterface
         $routeData = array_filter(
             $attributes,
             static function ($value, $key): bool {
-                return $key !== ''
+                return is_string($key)
+                    && $key !== ''
                     && $key[0] !== '_'
                     && (is_scalar($value) || $value === null);
             },
@@ -130,9 +131,10 @@ final readonly class CommandValueResolver implements ValueResolverInterface
         $queryData = $request->query->all();
         $filteredQuery = array_filter(
             $queryData,
-            static function ($value): bool {
-                return is_scalar($value);
-            }
+            static function ($value, $key): bool {
+                return is_string($key) && is_scalar($value);
+            },
+            ARRAY_FILTER_USE_BOTH
         );
 
         return array_replace($filteredQuery, $routeData);
