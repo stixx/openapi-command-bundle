@@ -129,6 +129,16 @@ final class CommandValueResolverTest extends TestCase
             stdClass::class,
         ];
 
+        yield 'ignores parameters with integer keys' => [
+            new Request(
+                query: ['queryParam' => 'queryValue', 0 => 'positional'],
+                attributes: ['routeParam' => 'routeValue', 1 => 'positional']
+            ),
+            new ArgumentMetadata('command', stdClass::class, false, false, null, false, [new CommandObject()]),
+            ['routeParam' => 'routeValue', 'queryParam' => 'queryValue'],
+            stdClass::class,
+        ];
+
         yield 'with precedence' => [
             self::createJsonRequest(
                 '{"key":"bodyValue", "other":"bodyOther", "unique":"bodyUnique"}',

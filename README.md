@@ -206,7 +206,7 @@ See [Extension Points](docs/extension-points.md) for a worked example of each ex
 
 ### Backward compatibility and deprecations
 
-From 1.0.0 on, the bundle follows [Semantic Versioning](https://semver.org) for its public API:
+The bundle follows [Semantic Versioning](https://semver.org) for its public API:
 
 - the `@api` types above, and the services registered under `StatusResolverInterface` and
   `ExceptionToApiProblemTransformerInterface`, which you can alias or decorate;
@@ -233,14 +233,11 @@ The policy:
   because `trigger_deprecation()` raises silenced deprecations.
 - `@internal` code can change in any release, without a deprecation.
 
-Before 1.0.0, minor releases may break the public API; every such change comes with an **Upgrading** note in the
-[changelog](CHANGELOG.md).
-
 ## Requirements
 
 - PHP 8.4+
 - Symfony 7.4+ or 8.0+
-- NelmioApiDocBundle 5.8+, registered and configured with at least one area
+- NelmioApiDocBundle 5.11.1+, registered and configured with at least one area
 
 ## License
 
