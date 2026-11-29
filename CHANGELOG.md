@@ -3,10 +3,27 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the version is below `1.0.0`, minor releases
-may contain breaking changes; read the **Upgrading** notes before bumping a minor.
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). The public API it covers is described in
+[Stability & supported API](README.md#stability--supported-api).
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-11-29
+
+The first stable release. The public API, the `@api` types listed in the README, the configuration keys, the
+service tags and the problem responses, now follows Semantic Versioning: it only changes in a backward-incompatible
+way in a major release, after a deprecation. There are no breaking changes from `0.16.0`; widen your constraint to
+`^1.0` to upgrade.
+
+### Fixed
+
+- A route attribute or query parameter with an integer key, such as `?0=x`, is no longer passed to the command; it
+  used to raise a warning for a route attribute.
+
+### Changed
+
+- CI also runs the tests against Symfony 8.2.
+- The README names NelmioApiDocBundle 5.11.1 as the minimum, as `composer.json` already required.
 
 ## [0.16.0] - 2026-10-25
 
@@ -495,7 +512,8 @@ Installing it with Composer is not enough. See the README's installation section
   details outside debug mode, and a `CommandValueResolver` that supports list endpoints and the combination of
   parameters with a request body.
 
-[Unreleased]: https://github.com/stixx/openapi-command-bundle/compare/0.16.0...HEAD
+[Unreleased]: https://github.com/stixx/openapi-command-bundle/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/stixx/openapi-command-bundle/compare/0.16.0...1.0.0
 [0.16.0]: https://github.com/stixx/openapi-command-bundle/compare/0.15.0...0.16.0
 [0.15.0]: https://github.com/stixx/openapi-command-bundle/compare/0.14.2...0.15.0
 [0.14.2]: https://github.com/stixx/openapi-command-bundle/compare/0.14.1...0.14.2
